@@ -14,7 +14,6 @@
 ## Tùy chọn cài riêng
 
 - [Khôi phục cấu hình phần cứng](restore.md) gồm NVIDIA/EDID, PulseAudio/Bluetooth, WirePlumber, DAC USB và dịch vụ Lotus.
-- [Mở GNOME Keyring bằng TPM 2.0](keyring-tpm.md) là tích hợp tùy chọn sau khi đăng nhập LightDM.
 - Hình nền và avatar màn hình đăng nhập dùng GTK greeter chuẩn và AccountsService. Lệnh dưới đây dùng cho máy đã cài LightDM và `lightdm-gtk-greeter`.
 
   ```bash
