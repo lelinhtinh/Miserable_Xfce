@@ -52,7 +52,6 @@ Sau bổ sung, 11 kênh xfconf của repo khớp **249 property** của snapshot
 | WirePlumber USB soft-mixer rule | ALSA monitor không chạy khi dùng profile video-only; DAC hiện được xử lý bằng `amixer` trong unit riêng. Không mang thêm rule không có tác dụng trên stack này. |
 | arch-update tray/timer override | Tên chương trình/unit cũ hiện không được cài trên máy; không có daemon tương ứng để áp dụng lịch 6 giờ. |
 | llama-chat/autocomplete/embed units | Không được enable; thuộc ứng dụng/model ngoài desktop, còn nguyên trong snapshot và home hiện tại. |
-| Fingerprint udev + kill-fprintd, helper quản trị hệ thống trong `/usr/local/bin` | Thuộc cấu hình thiết bị/hệ thống riêng; fingerprint đang có cảnh báo thiếu module từ trước reset. Không tái tạo workaround lỗi như cấu hình desktop mặc định. Cần snapshot hệ thống nếu phục hồi đầy đủ máy nguồn. |
 | Dconf, keyring, PulseAudio cookies và trạng thái thiết bị/app | Giữ trên máy hiện tại; không chép cơ sở dữ liệu tài khoản/trạng thái sang máy khác. Các tuỳ chọn giao diện tương ứng được quản lý qua xfconf/GTK trong repo. |
 
 ## Kiểm chứng

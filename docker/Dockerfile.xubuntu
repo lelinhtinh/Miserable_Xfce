@@ -1,0 +1,20 @@
+FROM ubuntu:26.04
+
+RUN apt-get update \
+    && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    xubuntu-desktop-minimal xfce4-docklike-plugin xfce4-whiskermenu-plugin \
+    xfce4-pulseaudio-plugin xfce4-notifyd xfce4-screensaver xfce4-terminal mousepad \
+    xvfb x11-xserver-utils x11-utils xauth xdotool imagemagick \
+    dbus-x11 dbus-user-session gnome-keyring gir1.2-secret-1 \
+    python-is-python3 python3-gi python3-xlib python3-psutil \
+    rofi xcape flameshot playerctl jq btop pavucontrol pulseaudio \
+    fonts-noto-core fonts-noto-color-emoji adwaita-icon-theme fcitx5 fcitx5-frontend-gtk3 \
+    curl iputils-ping git ca-certificates build-essential patch pkg-config cargo rustc \
+    cmake meson ninja-build gettext libgtk-3-dev libgtk-layer-shell-dev libdbusmenu-gtk3-dev \
+    libxfce4panel-2.0-dev libxfce4ui-2-dev libxfce4util-dev libxfconf-0-dev libexo-2-dev \
+    libxfce4windowing-0-dev libwnck-3-dev libpulse-dev libkeybinder-3.0-dev libnotify-dev libcanberra-dev \
+    libx11-dev libxcomposite-dev libxdamage-dev libxext-dev libxfixes-dev libxft-dev libxrender-dev \
+    libxi-dev libxrandr-dev libxinerama-dev libjpeg-dev libpng-dev zlib1g-dev libgif-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+ENTRYPOINT ["/bin/bash", "/source/docker/check.sh"]

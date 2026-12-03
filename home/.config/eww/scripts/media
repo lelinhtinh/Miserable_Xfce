@@ -4,8 +4,7 @@ from pathlib import Path
 from urllib.parse import urlparse,parse_qs
 from gi.repository import Gio,GLib
 root=Path(os.environ.get('XDG_CACHE_HOME',str(Path.home()/'.cache')))/'eww/media';root.mkdir(parents=True,exist_ok=True)
-fallback=root/'fallback.svg'
-if not fallback.exists():fallback.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><rect width="96" height="96" rx="10" fill="#2a2b36"/><path d="M57 24v40a10 10 0 1 1-6-9V31l24-6v32a10 10 0 1 1-6-9V17z" fill="#bb9af7"/></svg>')
+fallback=Path(__file__).resolve().parent.parent/'images/media-fallback.svg'
 if len(sys.argv)>2 and sys.argv[1]=='--cover':
  import fcntl
  url=sys.argv[2];key=hashlib.sha256(url.encode()).hexdigest();dest=root/(key+'.jpg')

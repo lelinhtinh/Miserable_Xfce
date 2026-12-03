@@ -91,7 +91,22 @@ def build(work, output, selected):
         setup = ['meson', 'setup'] + (['--reconfigure'] if (builddir / 'build.ninja').exists() else [])
         run(*setup, builddir, src, '--buildtype=release', '--prefix=/usr', '--libdir=lib')
         run('meson', 'compile', '-C', builddir, '-j', jobs)
-        install(builddir / 'panel-plugin/libpulseaudio-plugin.so', output / '.local/lib/xfce4/panel/plugins/libpulseaudio-fixed.so')
+        panel_package = 'libxfce4panel-2.0'
+        prefix, libdir = (
+            Path(os.path.normpath(subprocess.check_output(
+                ['pkg-config', f'--variable={variable}', panel_package], text=True).strip()))
+            for variable in ('prefix', 'libdir')
+        )
+        local = output / '.local'
+        plugin_name = Path('xfce4/panel/plugins/libpulseaudio-fixed.so')
+        plugin = local / 'lib' / plugin_name
+        install(builddir / 'panel-plugin/libpulseaudio-plugin.so', plugin)
+        # Match the panel's compiled library layout (including Debian multiarch).
+        panel_plugin = local / libdir.relative_to(prefix) / plugin_name
+        if panel_plugin != plugin:
+            panel_plugin.parent.mkdir(parents=True, exist_ok=True)
+            panel_plugin.unlink(missing_ok=True)
+            panel_plugin.symlink_to(os.path.relpath(plugin, panel_plugin.parent))
         install(ROOT / 'config/pulseaudio-fixed.desktop', output / '.local/share/xfce4/panel/plugins/pulseaudio-fixed.desktop')
     if 'icons' in selected:
         for name, themes in [('numix-icon-theme', ['Numix']),

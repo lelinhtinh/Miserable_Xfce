@@ -1,0 +1,25 @@
+services:
+  cachyos:
+    platform: linux/amd64
+    build:
+      context: ./docker
+      dockerfile: Dockerfile.cachyos
+    init: true
+    # The test home contains executable helpers and the compiled panel module.
+    tmpfs:
+      - /home/desktop:exec
+    volumes:
+      - .:/source:ro
+      - ./.build/docker-check/cachyos:/work
+
+  xubuntu:
+    platform: linux/amd64
+    build:
+      context: ./docker
+      dockerfile: Dockerfile.xubuntu
+    init: true
+    tmpfs:
+      - /home/desktop:exec
+    volumes:
+      - .:/source:ro
+      - ./.build/docker-check/xubuntu:/work

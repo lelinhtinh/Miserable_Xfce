@@ -1,6 +1,6 @@
 # Tự mở GNOME Keyring bằng TPM
 
-Bộ mở này giữ nguyên mật khẩu và file keyring mã hóa. Người dùng đăng nhập LightDM bằng vân tay; trước khi chạy các ứng dụng XFCE, `.xprofile` gọi dịch vụ mở keyring. Dịch vụ lấy bí mật từ credential đã mã hóa bằng **TPM 2.0 + khóa host của systemd**, rồi chuyển cho GNOME Keyring qua phiên Secret Service **DH/AES**. Không ghi mật khẩu rõ ra file, dòng lệnh hay journal; không thay đổi PAM, Secure Boot hoặc cấu hình boot.
+Bộ mở này giữ nguyên mật khẩu và file keyring mã hóa. Sau khi người dùng đăng nhập qua LightDM, `.xprofile` gọi dịch vụ mở keyring trước khi chạy các ứng dụng XFCE. Dịch vụ lấy bí mật từ credential đã mã hóa bằng **TPM 2.0 + khóa host của systemd**, rồi chuyển cho GNOME Keyring qua phiên Secret Service **DH/AES**. Không ghi mật khẩu rõ ra file, dòng lệnh hay journal; không thay đổi PAM, Secure Boot hoặc cấu hình boot.
 
 Đây là tích hợp riêng cho LightDM/GNOME Keyring, có dùng phương thức nội bộ `UnlockWithMasterPassword` của GNOME Keyring. Cần kiểm tra lại sau nâng cấp lớn GNOME Keyring/systemd. Nguồn tham khảo: [systemd credentials](https://systemd.io/CREDENTIALS/), [systemd-creds](https://www.freedesktop.org/software/systemd/man/latest/systemd-creds.html), [mã xử lý mở keyring của GNOME](https://gitlab.gnome.org/GNOME/gnome-keyring/-/blob/51.1/daemon/dbus/gkd-secret-service.c).
 
@@ -31,7 +31,7 @@ Helper kiểm tra qua logind rằng UID có phiên cục bộ active, loại use
 
 Credential được seal bằng `--with-key=host+tpm2 --tpm2-pcrs=4+7`, không có fallback sang khóa host đơn thuần hoặc khóa null. Cần cả TPM gốc, khóa host `/var/lib/systemd/credential.secret` và PCR phù hợp để mở. PCR 4 gắn với phép đo mã boot; PCR 7 gắn với chính sách Secure Boot.
 
-Máy nguồn đang **tắt Secure Boot** và không boot bằng measured UKI. Vì vậy, đây không phải chuỗi boot đã được xác minh: cơ chế giữ mã hóa và ràng buộc với TPM, nhưng không bảo đảm chống người có quyền sửa hệ điều hành trên chính máy đó. Nó cũng không chứng minh vân tay trực tiếp bên trong TPM; LightDM/PAM xác thực người dùng, sau đó dịch vụ mở keyring. Tiến trình có quyền của người dùng trong phiên đã mở vẫn có thể đọc các bí mật được GNOME Keyring cung cấp.
+Máy nguồn đang **tắt Secure Boot** và không boot bằng measured UKI. Vì vậy, cơ chế mã hóa và ràng buộc với TPM chỉ giới hạn việc giải mã theo trạng thái boot đã ghi nhận. Người có quyền sửa hệ điều hành trên máy vẫn có thể can thiệp. LightDM/PAM xác thực người dùng trước khi dịch vụ mở keyring. Tiến trình có quyền của người dùng trong phiên đã mở vẫn có thể đọc các bí mật được GNOME Keyring cung cấp.
 
 Thay bootloader, Secure Boot, firmware hoặc cấu hình boot có thể đổi PCR và làm tự mở thất bại. Khi đó vẫn nhập mật khẩu keyring bình thường, rồi chạy lại `enroll` nếu tin cậy trạng thái boot mới. Đổi mật khẩu keyring cũng cần enroll lại. Không xóa/reset TPM để xử lý lỗi này. Nếu TPM/credential không dùng được, bước `.xprofile` ghi thông báo chung vào journal và tiếp tục đăng nhập; ứng dụng dùng hộp thoại mật khẩu keyring thông thường.
 
@@ -67,5 +67,4 @@ Không xóa file trong `~/.local/share/keyrings/`. Việc tắt bộ mở TPM kh
 - Ciphertext bị sửa bị từ chối, không xuất plaintext. Hai file keyring gốc vẫn ở định dạng binary mã hóa, mode 600.
 - Dịch vụ chạy trên phiên thật: `Keyrings ready: 2; unlocked: 1`, sau đó kiểm tra D-Bus xác nhận cả hai keyring không còn khóa. Lượt chạy lại thành công với `unlocked: 0`.
 - Kiểm thử giao thức trên D-Bus riêng xác nhận mật khẩu sai bị từ chối và kiểm tra bản sao không khóa keyring gốc. Kiểm thử hook xác nhận cài lặp không nhân đôi block và tắt hook giữ cấu hình khác.
-- Bước triển khai TPM không sửa `/etc/pam.d/system-auth` hoặc `/etc/pam.d/lightdm`; sau đó timeout vân tay được tăng riêng lên 60 giây theo [cấu hình vân tay](fingerprint.md). Không restart LightDM hoặc đăng xuất phiên đang làm việc. Cần kiểm tra trọn lượt đăng nhập vân tay ở lần đăng nhập bình thường tiếp theo.
 - Bộ 20 kiểm thử đạt, gồm 16 kiểm thử desktop và 4 kiểm thử TPM keyring/hook đăng nhập. Credential thật, mật khẩu và file keyring không được đưa vào Git.

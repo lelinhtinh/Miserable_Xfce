@@ -6,6 +6,12 @@ root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 source /etc/os-release
 [[ $ID == cachyos ]] || { echo "CachyOS is required." >&2; exit 1; }
 read_packages() { sed '/^[[:space:]]*#/d; /^[[:space:]]*$/d' "$1"; }
+configure_localsend_firewall() {
+ command -v ufw >/dev/null || { echo 'UFW is required for the LocalSend firewall rules.' >&2; exit 1; }
+ ufw allow in 53317/tcp
+ ufw allow in 53317/udp
+ echo 'Saved persistent UFW rules for LocalSend on TCP/UDP port 53317 (firewall state unchanged).'
+}
 case ${1:-} in
  snapshot)
   stamp=$(date +%Y%m%d-%H%M%S)
@@ -50,6 +56,7 @@ case ${1:-} in
  packages)
   mapfile -t packages < <(read_packages "$root/config/packages.txt")
   pacman -Syu --needed --noconfirm "${packages[@]}"
+  configure_localsend_firewall
   ;;
  *) echo 'Usage: system.sh snapshot | baseline | packages' >&2; exit 2;;
 esac

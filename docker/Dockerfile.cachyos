@@ -1,0 +1,22 @@
+FROM cachyos/cachyos:latest
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+
+RUN pacman -Syu --noconfirm --needed \
+    xfce4 xfce4-docklike-plugin xfce4-whiskermenu-plugin xfce4-pulseaudio-plugin \
+    xfce4-notifyd xfce4-screensaver xfce4-terminal mousepad \
+    xorg-server-xvfb xorg-xrandr xorg-xprop xorg-xwininfo xorg-xdpyinfo xdotool imagemagick \
+    dbus gnome-keyring libsecret python-gobject python-xlib python-psutil \
+    rofi xcape flameshot playerctl jq btop pavucontrol pulseaudio \
+    noto-fonts noto-fonts-emoji adwaita-icon-theme adwaita-icon-theme-legacy adwaita-cursors \
+    fcitx5 fcitx5-gtk curl iputils \
+    base-devel git rust cmake meson ninja gtk3 gtk-layer-shell libdbusmenu-gtk3 \
+    libxfce4windowing libwnck3 libpulse libkeybinder3 libcanberra \
+    libxcomposite libxdamage libxext libxfixes libxft libxrender libxi libxrandr libxinerama \
+    libjpeg-turbo libpng giflib \
+    && glib-compile-schemas /usr/share/glib-2.0/schemas \
+    && update-mime-database /usr/share/mime \
+    && update-desktop-database /usr/share/applications \
+    && fc-cache -fs \
+    && pacman -Scc --noconfirm
+
+ENTRYPOINT ["/bin/bash", "/source/docker/check.sh"]

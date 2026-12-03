@@ -7,6 +7,8 @@ lightdm-gtk-greeter
 network-manager-applet
 blueman
 xdg-desktop-portal-gtk
+localsend
+ufw
 xfce4-pulseaudio-plugin
 xfce4-whiskermenu-plugin
 xfce4-docklike-plugin

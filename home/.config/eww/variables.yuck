@@ -46,7 +46,7 @@
 
 ;; ***** MUSIC PLAYER VARIABLES ********************************
 
-(defpoll musicdata :interval "2s" :initial "{\"active\": false, \"title\": \"Đang tải…\", \"artist\": \"\", \"source\": \"Trình phát nhạc\", \"status\": \"Stopped\", \"art\": \"@HOME@/.cache/eww/media/fallback.svg\", \"play_icon\": \"media-playback-start-symbolic\", \"tooltip\": \"Trình phát nhạc\"}" "@HOME@/.config/eww/scripts/media")
+(defpoll musicdata :interval "2s" :initial "{\"active\": false, \"title\": \"Đang tải…\", \"artist\": \"\", \"source\": \"Trình phát nhạc\", \"status\": \"Stopped\", \"art\": \"@HOME@/.config/eww/images/media-fallback.svg\", \"play_icon\": \"media-playback-start-symbolic\", \"tooltip\": \"Trình phát nhạc\"}" "@HOME@/.config/eww/scripts/media")
 
 
 

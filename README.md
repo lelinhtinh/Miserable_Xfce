@@ -4,7 +4,18 @@ Bản fork của [mehedirm6244/Miserable_Xfce](https://github.com/mehedirm6244/M
 
 **[Cài đặt / kiểm chứng trên CachyOS](docs/setup.md)** · **[Tuỳ chỉnh cá nhân](docs/settings.md)**
 
-Tùy chọn phần cứng: [vân tay USB ELAN, Fingwit và màn hình đăng nhập LightDM](docs/fingerprint.md).
+**[Tính năng hiện có](docs/features.md)** · **[Đánh giá khả năng chạy trên Xubuntu](docs/xubuntu.md)**
+
+## Kiểm thử bằng Docker
+
+```bash
+docker compose run --build --rm cachyos
+docker compose run --build --rm xubuntu
+```
+
+Hai lệnh build và chạy kiểm thử Xfce trong X11 ảo. Ảnh và log nằm ở `.build/docker-check/<distro>/evidence/`. Xem thêm [phạm vi kiểm thử](docs/xubuntu.md#kiểm-thử-lại-bằng-docker).
+
+## Cài trên CachyOS
 
 ```bash
 bash scripts/installer.sh --snapshot

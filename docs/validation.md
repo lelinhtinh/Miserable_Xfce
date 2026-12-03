@@ -1,7 +1,5 @@
 # Kiểm chứng
 
-Kết quả sửa vân tay ELAN và LightDM ngày 06/11/2026 được ghi trong [fingerprint.md](fingerprint.md#kết-quả-ngày-06112026).
-
 ## Ngày 01/11/2026
 
 ## Snapshot trước thay đổi
@@ -48,7 +46,7 @@ Các vấn đề đã được phát hiện và sửa qua thực thi:
 - System Stats và Sidebar mở thành công; Eww trả `pong`. Data đọc 768,5 GiB, thời tiết Hoà Xuân, Đà Nẵng trả 25,2°C. Đã đóng widget sau kiểm tra.
 - Journal phát hiện các symlink `default.target.wants` cũ làm bốn dịch vụ chạy trước khi có DISPLAY. Các unit nay là static, được XFCE autostart gọi sau khi import môi trường X11; script đăng nhập gỡ symlink cũ của đúng bốn unit này. Đã áp dụng bản sửa trên máy và chạy lại autostart: cả bốn active, `NRestarts=0`, không còn nằm trong dependency của `default.target`. Bản sửa thứ tự khởi động được kiểm tra trong phiên hiện tại, chưa reboot thêm.
 - 10 kiểm thử đạt; `systemd-analyze --user verify` xác nhận bốn unit hợp lệ.
-- Cảnh báo thiếu `pam_fprintd.so` cũng có trong journal của boot trước; đây là cấu hình xác thực vân tay của máy, chưa thay đổi. Portal GTK của tài khoản đang dùng active.
+- Portal GTK của tài khoản đang dùng ở trạng thái active.
 
 Báo cáo chi tiết và bản sao trước sửa nằm trong `.build/operations/reboot-check/` (không đưa vào Git). Phần cứng trên máy CachyOS thứ hai vẫn cần kiểm tra ở máy đích.
 
