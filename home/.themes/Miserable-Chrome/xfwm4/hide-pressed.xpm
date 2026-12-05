@@ -1,7 +1,7 @@
 /* XPM */
 static char * button[] = {
 "32 38 4 1",
-"  c None",
+"  c #20212e",
 ". c #3c3e49",
 "# c #e8eaed",
 "a c #9fa5ad",

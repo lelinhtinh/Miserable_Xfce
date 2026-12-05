@@ -329,6 +329,15 @@ with Path(os.environ['NOTIFICATION_LOG']).open('a') as file:file.write(json.dump
             for asset in (folder/'assets').rglob('*'):
                 if asset.is_file():self.assertIn(asset.resolve(),needed,asset)
 
+    def test_xfwm_titlebar_buttons_have_opaque_hit_areas_in_all_states(self):
+        theme = ROOT / 'home/.themes/Miserable-Chrome/xfwm4'
+        for button in ('close', 'hide', 'maximize', 'maximize-toggled'):
+            for state in ('active', 'inactive', 'prelight', 'pressed'):
+                asset = theme / f'{button}-{state}.xpm'
+                with self.subTest(asset=asset.name):
+                    # Xfwm uses the current pixmap's opaque pixels for pointer input.
+                    self.assertNotRegex(asset.read_text(), r'(?im)^".+\s+c\s+none"')
+
     @unittest.skipUnless(shutil.which('dbus-run-session') and shutil.which('xfconf-query'),'Needs xfconf and isolated D-Bus')
     def test_live_apply_uses_isolated_dbus(self):
         with tempfile.TemporaryDirectory() as tmp:
