@@ -37,7 +37,7 @@
 
             (box :class "quick-actions" :orientation "h" :space-evenly true :height 85
               (quickaction :icon "system-software-install-symbolic" :title "Store" :tooltip "Mở Software Manager" :action "store")
-              (quickaction :icon "camera-photo-symbolic" :title "Chụp" :tooltip "Chụp vùng màn hình" :action "screenshot")
+              (quickaction :icon "user-trash-symbolic" :title "Dọn dẹp" :tooltip "Dọn Thùng rác và xóa lịch sử tệp gần đây" :action "cleanup")
               (quickaction :icon "system-lock-screen-symbolic" :title "Khóa" :tooltip "Khóa màn hình" :action "lock")
               (quickaction :icon "system-shutdown-symbolic" :title "Thoát" :tooltip "Đăng xuất / Tắt máy" :action "logout")
             )

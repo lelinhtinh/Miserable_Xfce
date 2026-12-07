@@ -16,7 +16,7 @@ if [[ ${1:-} == --lock-internal ]]; then
  fi
  exit 0
 fi
-case ${1:-} in home|store|network|screenshot|lock|logout) ;; *) exit 2;; esac
+case ${1:-} in home|store|network|cleanup|lock|logout) ;; *) exit 2;; esac
 "$HOME/.local/bin/eww" close sidebar >/dev/null 2>&1 || true
 case "$1" in
  home) launch thunar "$HOME";;
@@ -32,7 +32,7 @@ CONFIG
 )
   launch "${command[@]}";;
  network) launch nm-connection-editor;;
- screenshot) sleep 0.3; launch "$HOME/.local/share/miserable-xfce/screenshot.sh";;
+ cleanup) launch python "$HOME/.local/share/miserable-xfce/cleanup.py";;
  lock) launch "$0" --lock-internal;;
  logout) launch xfce4-session-logout;;
 esac
